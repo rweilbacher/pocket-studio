@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sound workshop</title>
+<meta name="claude:search" content="A small sound maker in the browser for beginners. Start from a kick, bass, bell or pad, stack up to three layers and turn a few knobs, while a dotted picture shows what each change does to the sound. Sounds can be kept, saved as WAV or sent to a music studio page. Mint green with a dark display. Also known as a simple synth, sound designer or drum synth.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Sound workshop</h1>
+  <div class="tools">
+    <button id="undo" data-act="undo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M8 5L3 10l5 5M3 10h11a6 6 0 010 12h-3"/></svg></button>
+    <button id="redo" data-act="redo" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="M16 5l5 5-5 5M21 10H10a6 6 0 000 12h3"/></svg></button>
+    <claude-share></claude-share>
+  </div>
+</header>
+<main>
+  <nav id="starts" aria-label="Sounds to start from"></nav>
+  <div class="desk">
+    <section class="left" aria-label="The sound">
+      <div id="slab">
+        <div id="pic"><canvas aria-label="Picture of the sound: time runs to the right, high notes are at the top"></canvas><i id="head"></i><span class="hi">high</span><span class="lo">low</span><span class="t0">start</span><span class="t1" id="end"></span></div>
+        <div class="row">
+          <button id="play" data-act="play" aria-label="Play the sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg></button>
+          <button id="loop" data-act="loop" aria-pressed="false">Repeat</button>
+          <button id="before" data-act="before">Hear it before the last change</button>
+        </div>
+        <div id="keys" role="group" aria-label="Play it at different notes"></div>
+      </div>
+      <div id="story"></div>
+    </section>
+    <section class="right" aria-label="Shape it">
+      <div id="layers" role="group" aria-label="Layers"></div>
+      <div id="panel"></div>
+      <h2>All layers together</h2>
+      <div class="sls" id="whole"></div>
+    </section>
+  </div>
+</main>
+<footer>
+  <label for="name">Name</label><input id="name" maxlength="24" autocomplete="off">
+  <button data-act="keep">Keep</button><button data-act="del" id="del" hidden>Delete</button>
+  <button data-act="send" id="send">Send to studio</button>
+</footer>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<script src="sound.js"></script>
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

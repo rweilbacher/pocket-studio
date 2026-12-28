@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Song taken apart</title>
+<meta name="claude:search" content="An interactive listening page that takes four bars of a drum and bass groove apart. Play the separated drums and bass, mute either one, watch the pattern on a step grid, then switch to a rebuilt synth version, edit its notes and shape the bass tone to match the original. A stem player and step sequencer for learning by ear.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffc21a,#3d2c03);--ink:light-dark(#17130f,#fff1e2);--drums:#ff5a36;--bass:#6b97ff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Familjen Grotesk',system-ui,sans-serif;overflow-x:clip}
+main{max-width:1000px;margin:auto;padding:24px 16px 48px}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 8px}h2{font-size:22px;margin:32px 0 6px;line-height:1.2}p{margin:0 0 12px;max-width:66ch}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#3a3126;color:#fff1e2;cursor:pointer}
+button[aria-pressed=true]{background:#fff1e2;color:#17130f}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#play{background:#fff1e2;color:#17130f;min-width:92px}
+.slab{background:#17130f;color:#fff1e2;border-radius:16px;padding:14px;margin-top:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:12px}.row>div{display:flex;gap:4px}
+.lane{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:6px;margin-bottom:4px;font-size:14px}
+.cells{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px}
+.cells button{min-height:36px;padding:0;border-radius:4px;background:#30291f;color:#17130f;font-size:clamp(9px,2.3vw,14px);overflow:hidden}
+.cells button:nth-child(4n+1){background:#453b2d}
+.cells .on{background:var(--c)!important}.cells .now{box-shadow:inset 0 0 0 2px #fff}
+.barname{font-size:14px;margin:12px 0 6px}
+.off{opacity:.3}
+label{display:grid;grid-template-columns:minmax(0,1fr) auto;font-weight:600}label input{grid-column:1/-1;width:100%;height:44px;accent-color:var(--bass)}
+#tone{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 24px}
+#msg{font-size:14px;margin:10px 0 0;color:#fff1e2}a{color:inherit}small{font-size:14px}
+</style></head><body><main>
+<h1>Four bars, taken apart</h1>
+<p>The recording has been split into drums and bass, and the notes read out of each. Hear it, mute a part, then switch to the rebuilt version and see how close you can get.</p>
+<section class="slab">
+<div class="row"><button id="play">Play</button>
+<div id="src"><button data-v="real" aria-pressed="true">Original</button><button data-v="synth" aria-pressed="false">Rebuilt</button></div>
+<div id="mute"><button data-v="drums" aria-pressed="true">Drums</button><button data-v="bass" aria-pressed="true">Bass</button></div>
+<div id="loop"><button data-v="0" aria-pressed="true">Bars 1–2</button><button data-v="2" aria-pressed="false">Bars 3–4</button></div></div>
+<div id="grid"></div>
+<p id="msg" role="status">Loading the audio…</p>
+</section>
+<section class="slab"><b>Match the bass sound</b>
+<p>These shape the rebuilt bass. Switch Original and Rebuilt back and forth while the loop runs, with the drums off.</p>
+<div id="tone"></div><button id="reset">Put notes and sound back</button></section>
+<h2>What to listen for</h2>
+<p><b>The kick leans forward.</b> In bar 1 it lands on step 1, then on 8 and 9: one hit just before the middle of the bar, and one right on it. Another on step 16 tips you into bar 2, where the pair after the middle arrives late, on 10 and 11.</p>
+<p><b>The snare holds still.</b> Steps 5 and 13, every bar. That steadiness is what lets the kick push around. It breaks once, at the end of bar 4.</p>
+<p><b>The bass leaves a hole.</b> In bar 1 it plays early, goes silent, then climbs A, C, C♯, D and drops to F♯, which pulls into the G that starts bar 2.</p>
+<p><b>Only the ending changes.</b> Bars 3 and 4 repeat bars 1 and 2, but bar 4 ends with a run up the neck. That is a cheap, effective way to keep a loop alive.</p>
+<p><small>Notes were read by software and may contain mistakes, so trust your ears. Music: “Choice” by Admiral Bob feat. Snowflake, <a href="http://dig.ccmixter.org/files/admiralbob77/61638">ccMixter</a>, <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC</a>. Drum and bass excerpt by Brian McFee, separated and shortened here.</small></p>
+</main><script>{
+const $=i=>document.getElementById(i),ST=15/68,NAMES=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+const seed=()=>({
+ kick:['x......xx......x','x......x.xx.....','x......xx......x','x......x.xx.....'].join('').split('').map(c=>c=='x'?1:0),
+ snare:['....x.......x...','....x.......x...','....x.......x...','....x.......xx..'].join('').split('').map(c=>c=='x'?1:0),
+ hat:['x.x.x.x.x.x.x.x.','x.x.x.x.x.x.x.x.','x.x.x.x.x.x.x.x.','x.x.x.x.x.x.xxx.'].join('').split('').map(c=>c=='x'?1:0),
+ bass:[33,0,0,31,33,0,0,0,0,33,36,37,38,0,30,0, 31,0,0,30,31,0,0,0,0,43,43,43,43,0,0,0, 33,0,0,31,33,0,0,0,0,33,36,37,38,0,30,0, 31,0,0,30,31,0,0,0,34,38,40,43,45,40,43,0]});
+const T0={cut:500,dec:.35,drive:.2},defs=[['cut','Brightness',120,3000,10],['dec','Note length',.08,.7,.01],['drive','Grit',0,1,.01]];
+let S=seed(),T={...T0},src='real',on={drums:true,bass:true},from=0,ctx,buf={},nodes=[],playing=false,next=0,step=0,t0=0,tm,gD,gB,noise,q=[];
+const lanes=['hat','snare','kick','bass'],col={hat:'var(--drums)',snare:'var(--drums)',kick:'var(--drums)',bass:'var(--bass)'};
+const nm=n=>n?NAMES[n%12]:'';
+function draw(){$('grid').innerHTML=[0,1].map(b=>`<div class="barname">Bar ${from+b+1}</div>`+lanes.map(l=>`<div class="lane ${on[l=='bass'?'bass':'drums']?'':'off'}" style="--c:${col[l]}"><span>${l[0].toUpperCase()+l.slice(1)}</span><div class="cells">${Array.from({length:16},(_,i)=>{const k=(from+b)*16+i,v=S[l][k];return`<button data-l="${l}" data-k="${k}" class="${v?'on':''}" aria-label="${l} step ${i+1}${v?' on':''}">${l=='bass'?nm(v):''}</button>`}).join('')}</div></div>`).join('')).join('')}
+function tone(){$('tone').innerHTML=defs.map(([k,n,a,b,s])=>`<label for="t-${k}"><span>${n}</span><input id="t-${k}" type="range" min="${a}" max="${b}" step="${s}" value="${T[k]}"></label>`).join('')}
+const say=t=>$('msg').textContent=t;
+const idle=()=>say(src=='real'?'You are hearing the separated recording. Tap Rebuilt to edit the squares.':'You are hearing a synth playing the squares. Tap a square to change it. Tapping a bass square steps through nearby notes.');
+function env(g,t,p,d){g.gain.setValueAtTime(p,t);g.gain.exponentialRampToValueAtTime(.001,t+d)}
+function osc(type,f,t,d,p,out){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);env(g,t,p,d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.02);return o}
+function hiss(t,d,p,f){const s=ctx.createBufferSource(),h=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noise;h.type='highpass';h.frequency.value=f;env(g,t,p,d);s.connect(h).connect(g).connect(gD);s.start(t);s.stop(t+d)}
+function hit(k,t){if(S.kick[k])osc('sine',160,t,.3,.8,gD).frequency.exponentialRampToValueAtTime(50,t+.06);
+ if(S.snare[k]){osc('triangle',200,t,.12,.35,gD);hiss(t,.17,.35,1200)}if(S.hat[k])hiss(t,.05,.12,7000);
+ const n=S.bass[k];if(n){let L=1;while(L<4&&k%32+L<32&&!S.bass[k+L])L++;const d=Math.min(T.dec,L*ST),o=ctx.createOscillator(),f=ctx.createBiquadFilter(),w=ctx.createWaveShaper(),g=ctx.createGain();
+ o.type='sawtooth';o.frequency.value=440*2**((n-69)/12);f.type='lowpass';f.frequency.setValueAtTime(T.cut*2,t);f.frequency.exponentialRampToValueAtTime(T.cut,t+.08);
+ w.curve=Float32Array.from({length:257},(_,i)=>{const x=i/128-1,a=1+T.drive*12;return Math.tanh(x*a)/Math.tanh(a)});
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.42,t+.006);g.gain.setValueAtTime(.42,t+d*.6);g.gain.linearRampToValueAtTime(0,t+d);o.connect(f).connect(w).connect(g).connect(gB);o.start(t);o.stop(t+d+.02)}}
+function gains(){if(!ctx)return;for(const[g,k]of[[gD,'drums'],[gB,'bass']])g.gain.setTargetAtTime(src=='synth'&&on[k]?(k=='bass'?.47:.75):0,ctx.currentTime,.01);for(const k of['drums','bass'])nodes[k]?.g.gain.setTargetAtTime(src=='real'&&on[k]?2.2:0,ctx.currentTime,.01)}
+function tick(){while(next<ctx.currentTime+.15){const k=from*16+step;q.push([next,k]);hit(k,next);next+=ST;step=(step+1)%32}}
+function frame(){if(!playing)return;let k=-1;while(q.length&&q[0][0]<=ctx.currentTime)k=q.shift()[1];if(k>=0){document.querySelectorAll('.now').forEach(e=>e.classList.remove('now'));document.querySelectorAll(`[data-k="${k}"]`).forEach(e=>e.classList.add('now'))}requestAnimationFrame(frame)}
+function stop(){playing=false;clearInterval(tm);for(const k in nodes){nodes[k].s.stop();nodes[k].g.disconnect()}nodes={};gD?.disconnect();gB?.disconnect();q=[];$('play').textContent='Play';document.querySelectorAll('.now').forEach(e=>e.classList.remove('now'))}
+function start(){if(!ctx){ctx=new AudioContext;const n=ctx.createBuffer(1,ctx.sampleRate/2,ctx.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;noise=n}
+ ctx.resume();gD=ctx.createGain();gB=ctx.createGain();gD.gain.value=gB.gain.value=0;gD.connect(ctx.destination);gB.connect(ctx.destination);nodes={};t0=ctx.currentTime+.08;
+ for(const k of['drums','bass']){const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=buf[k];s.loop=true;s.loopStart=from*16*ST;s.loopEnd=(from+2)*16*ST;g.gain.value=0;s.connect(g).connect(ctx.destination);s.start(t0,from*16*ST);nodes[k]={s,g}}
+ next=t0;step=0;playing=true;gains();tick();tm=setInterval(tick,30);frame();$('play').textContent='Stop'}
+$('play').onclick=()=>{if(!buf.bass||!buf.drums)return say('Still loading the audio, try again in a moment.');playing?stop():start()};
+const press=(id,v)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+$('src').onclick=e=>{const v=e.target.dataset.v;if(v){src=v;press('src',v);gains();idle()}};
+$('mute').onclick=e=>{const v=e.target.dataset.v;if(v){on[v]=!on[v];e.target.setAttribute('aria-pressed',on[v]);gains();draw()}};
+$('loop').onclick=e=>{const v=e.target.dataset.v;if(v){const p=playing;if(p)stop();from=+v;press('loop',v);draw();if(p)start()}};
+$('grid').onclick=e=>{const{l,k}=e.target.dataset;if(!l)return;if(l=='bass'){const r=[0,28,30,31,33,34,36,37,38,40,42,43,45];S.bass[k]=r[(r.indexOf(S.bass[k])+1)%r.length]}else S[l][k]^=1;draw();if(src!='synth'){src='synth';press('src','synth');gains()}idle()};
+$('tone').oninput=e=>{T[e.target.id.slice(2)]=+e.target.value;if(src!='synth'){src='synth';press('src','synth');gains();idle()}};
+$('reset').onclick=()=>{S=seed();T={...T0};draw();tone()};
+draw();tone();
+const dec=new OfflineAudioContext(1,1,44100);
+Promise.all(['drums','bass'].map(async k=>{const r=await fetch(k+'.wav');if(!r.ok)throw 0;buf[k]=await dec.decodeAudioData(await r.arrayBuffer())})).then(idle).catch(()=>say('The audio did not load. Refresh the page to try again.'));
+}</script></body></html>

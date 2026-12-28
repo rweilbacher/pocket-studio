@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Knob room</title>
+<meta name="claude:search" content="A testing room for on-screen knobs. Five big knobs turn the same bass sound with different speed curves, drawn under each. Another knob has settings for travel, weight, curve and more, with a live graph of the hand's speed. Eight simpler knobs follow. You turn them by touch or mouse, say which feel right, and can race to hit a target. Flat blue page with large dark dials. Also known as a knob playground, control feel lab or rotary dial test.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="knobs.css">
+</head>
+<body>
+<header>
+  <div><h1>Knob room</h1><p>Your knob, five ways. All of them use your tuning, but each has its own idea of how much further a fast hand should go than a slow one. The curve under each knob shows it: slow on the left, fast on the right.</p></div>
+  <button id="play" aria-pressed="false">Play the bass</button>
+</header>
+<nav aria-label="What the knobs do">
+  <div class="seg" id="param" role="group" aria-label="What the knobs change"></div>
+  <button id="aim" aria-pressed="false">Aim game</button>
+  <p id="say" role="status"></p>
+</nav>
+<main id="curves"></main>
+<section id="own">
+  <div id="big"></div>
+  <div>
+    <h2>Mix your own</h2>
+    <p>The five knobs above follow these settings too. The dots on the graph are your own movements, so you can see which part of the curve your hand really uses.</p>
+    <svg id="graph" class="curve" role="img" aria-label="Speed curve of your knob"></svg>
+    <div class="ends"><span>slow hand</span><span>fast hand</span></div>
+    <div id="set"></div>
+    <p class="back"><button id="studio">Back to the tuning in the studio</button></p>
+  </div>
+</section>
+<section id="first"><h2>The first eight</h2><p>These are the knobs you tried before, with your answers.</p><div id="knobs"></div></section>
+<section id="notes">
+  <div><h2>Anything you noticed?</h2><p>Half a sentence is enough, such as “too far to drag” or “my finger hides it”.</p><textarea id="note" rows="3" aria-label="What you noticed"></textarea><p id="saved" role="status"></p></div>
+  <div><h2>Where these come from</h2>
+    <ul>
+      <li><b>Straight up and down</b> is what most music software does. <a href="https://www.fabfilter.com/help/twin/using/ios">FabFilter’s iPad synth</a> only listens to up and down, and leaves turning out on touch.</li>
+      <li><b>Turning in a circle</b> gets finer the further you pull away from the knob. <a href="https://www.fabfilter.com/help/twin/using/knobs">FabFilter</a> offers it with a mouse. In a <a href="https://community.vcvrack.com/t/idea-for-better-dragging-behaviour/2838">discussion among modular synth users</a>, most found it awkward.</li>
+      <li><b>The pop-up fader</b> is a trick iPad musicians <a href="https://forum.loopypro.com/discussion/15941/i-like-sliders-more-than-knobs">praise in the synth Thor</a>, because a finger hides the knob it is turning.</li>
+      <li><b>Real knobs still win.</b> In <a href="https://hci.rwth-aachen.de/knobology?rCH=2">one study</a> people were about 20% faster with real knobs than with on-screen ones.</li>
+    </ul></div>
+</section>
+<div id="fader" hidden><i></i><b></b><output></output></div>
+<script src="engine.js"></script>
+<script src="content.js"></script>
+<script src="knobs.js"></script>
+</body>
+</html>

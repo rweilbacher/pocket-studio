@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pocket studio</title>
+<meta name="claude:search" content="A small music studio in the browser for beginners: a drum machine, bass, chords and melody, each with a synth you can shape, plus a mixer and a song timeline. Seven short lessons walk you through building a whole track. Bold flat colours, one per instrument. Also known as a groovebox, beat maker, step sequencer or mini DAW.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-tab="drums">
+<div id="app">
+  <header>
+    <button id="songs" aria-haspopup="dialog"><b id="name">Pocket studio</b><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5"/></svg></button>
+    <canvas id="scope" aria-hidden="true"></canvas>
+    <div class="tools">
+      <button id="undo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M8 5L3 10l5 5M3 10h11a6 6 0 010 12h-3"/></svg></button>
+      <button id="redo" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="M16 5l5 5-5 5M21 10H10a6 6 0 000 12h3"/></svg></button>
+      <button id="learn" aria-pressed="false">Lessons</button>
+      <claude-share></claude-share>
+    </div>
+  </header>
+  <main>
+    <section id="lesson" aria-label="Lesson"></section>
+    <div class="desk">
+      <section id="slab" aria-label="Pattern"></section>
+      <section id="sound" aria-label="Sound"></section>
+    </div>
+  </main>
+  <footer>
+    <nav id="tabs" aria-label="Studio"></nav>
+    <div class="transport">
+      <button id="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M6 3l15 9-15 9z"/><path class="s" d="M5 5h14v14H5z"/></svg></button>
+      <div class="seg" id="mode" role="group" aria-label="What to play"></div>
+      <button id="rec" aria-pressed="false" aria-label="Record pads"><i></i><span>Rec</span></button>
+      <button id="tempo" aria-haspopup="dialog"></button>
+    </div>
+  </footer>
+</div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<script src="sound.js"></script>
+<script src="engine.js"></script>
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
